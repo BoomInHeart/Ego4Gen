@@ -1,0 +1,47 @@
+{
+  "version": 3,
+  "frames": 48,
+  "fps": 12.0,
+  "width": 512,
+  "height": 384,
+  "chunkSize": 6,
+  "chunks": [
+    "frames-00.bin.gz",
+    "frames-01.bin.gz",
+    "frames-02.bin.gz",
+    "frames-03.bin.gz",
+    "frames-04.bin.gz",
+    "frames-05.bin.gz",
+    "frames-06.bin.gz",
+    "frames-07.bin.gz"
+  ],
+  "box": {
+    "min": [
+      -3.73828125,
+      -1.400390625,
+      -1.9306640625
+    ],
+    "span": 7.390625
+  },
+  "flowScale": 0.092315673828125,
+  "medianGap": 0.005867497529834509,
+  "prompt": "Unscrew the cap of the white bottle.",
+  "rgb": "rgb.mp4",
+  "camera": {
+    "position": [
+      0.2643149495124817,
+      0.010557482950389385,
+      -2.932823657989502
+    ],
+    "target": [
+      0.006130218505859375,
+      0.0244140625,
+      0.17010498046875
+    ],
+    "up": [
+      0.06726184487342834,
+      -0.9976847171783447,
+      0.010051948949694633
+    ]
+  }
+}

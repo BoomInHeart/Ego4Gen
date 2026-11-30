@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f7f4" />
+    <title>Ego4Gen: Generating Geometry-Grounded Motion Tokens as a World-Action Interface</title>
+    <meta
+      name="description"
+      content="Ego4Gen predicts future RGB, 3D geometry, and dense scene flow from one egocentric image and a text prompt."
+    />
+    <link rel="preload" href="assets/fonts/DMSans.ttf" as="font" type="font/ttf" crossorigin />
+    <link rel="stylesheet" href="css/style.css" />
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+    <script src="config.js" defer></script>
+    <script src="js/main.js" defer></script>
+    <script type="module" src="js/viewer.js"></script>
+  </head>
+  <body>
+    <div class="progress"><span id="progress-bar"></span></div>
+
+    <header class="masthead" id="masthead">
+      <div class="masthead-inner shell-wide">
+        <a class="wordmark" href="#top">Ego<span>4</span>Gen</a>
+        <nav>
+          <a href="#abstract">Abstract</a>
+          <a href="#method">Method</a>
+          <a href="#results">4D Results</a>
+          <a href="#citation">BibTeX</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" id="top">
+        <div class="hero-backdrop"></div>
+        <div class="shell">
+          <h1>
+            <span class="project-name">Ego<span class="four">4</span>Gen</span>
+            <span class="paper-title"
+              >Generating Geometry-Grounded Motion Tokens<br class="wide-break" />
+              as a World-Action Interface</span
+            >
+          </h1>
+
+          <ul class="authors">
+            <li>Yang Liu<sup>1</sup></li>
+            <li>Chao Ye<sup>1,*</sup></li>
+            <li>Jiahao Zhang<sup>1</sup></li>
+            <li>Zeyuan Hou<sup>1</sup></li>
+            <li>Ruijie Fang<sup>1</sup></li>
+            <li>Xiyin Ni<sup>1</sup></li>
+            <li>Xinyang Ren<sup>2</sup></li>
+            <li>Weiyang Lin<sup>1</sup></li>
+          </ul>
+          <div class="affiliations">
+            <span><sup>1</sup>Harbin Institute of Technology</span>
+            <span><sup>2</sup>Yunnan Minzu University</span>
+            <span class="corresponding"><sup>*</sup>Corresponding author</span>
+          </div>
+
+          <div class="links">
+            <a class="link primary" href="assets/arxiv.pdf" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" />
+                <path d="M14 3v5h5M9 13h6M9 17h6" />
+              </svg>
+              <span>Paper</span>
+            </a>
+            <a class="link" id="github-link" aria-disabled="true">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="filled"><path d="M12 .6a11.5 11.5 0 0 0-3.64 22.4c.58.1.79-.25.79-.55v-2.03c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.66.8.55A11.5 11.5 0 0 0 12 .6Z" /></svg>
+              <span>GitHub</span>
+              <small>Soon</small>
+            </a>
+            <a class="link" id="demo-link" aria-disabled="true">
+              <span class="hf" aria-hidden="true">🤗</span>
+              <span>Hugging Face</span>
+              <small>Soon</small>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="film reveal">
+        <div class="shell-wide">
+          <div class="film-frame">
+            <video id="film" controls playsinline preload="metadata">
+              <source src="assets/Ego4Gen.mp4#t=0.001" type="video/mp4" />
+            </video>
+          </div>
+        </div>
+      </section>
+
+      <section class="block reveal" id="abstract">
+        <div class="shell narrow">
+          <header class="block-head">
+            <span class="eyebrow"><i>01</i>Overview</span>
+            <h2>Abstract</h2>
+          </header>
+          <p class="lead">
+            We present Ego4Gen (Egocentric 4D Future Generation), a world model for 4D future generation in
+            robotic manipulation. Given a single egocentric image and a text prompt, Ego4Gen jointly
+            generates temporally aligned RGB frames, dense point maps, and dense scene flow, explicitly
+            predicting the evolution of scene appearance, spatial structure, and motion. Built on
+            Cosmos3-Nano, Ego4Gen extends the pretrained generative backbone through modality-routed LoRA and
+            asymmetric attention, using geometric pseudo-labels from MotionCrafter to learn to predict future
+            geometry and motion latents. These latents can either be decoded into explicit 3D structure and
+            motion or mapped to robot actions. To this end, we also introduce FlowInverse, a lightweight
+            inverse dynamics network trained in two stages to translate predicted 4D latents into robot
+            actions. Experiments show that these geometry and motion latents outperform the evaluated
+            latent-action and video-latent baselines in out-of-distribution settings. Closed-loop policy
+            evaluations further demonstrate their utility for translating predicted 4D futures into robot
+            control. Together, these results support geometry-grounded motion tokens as a world-action
+            interface, connecting 4D future generation with robotic manipulation and suggesting a path toward
+            reduced reliance on action-labeled data.
+          </p>
+        </div>
+      </section>
+
+      <section class="block block-tinted reveal" id="method">
+        <div class="shell narrow">
+          <header class="block-head">
+            <span class="eyebrow"><i>02</i>Approach</span>
+            <h2>Method</h2>
+          </header>
+          <p class="lead">
+            Built on the image-to-video (I2V) pathway of Cosmos3-Nano, Ego4Gen augments the generator with
+            geometry and motion modalities, adapts the shared backbone using modality-routed LoRA, and
+            jointly denoises the three modalities through asymmetric attention. The resulting geometry and
+            motion latents can further support closed-loop action-policy generation.
+          </p>
+        </div>
+        <div class="shell-wide">
+          <button type="button" class="figure" id="figure" aria-label="Enlarge the method figure">
+            <img src="assets/method-fig2.webp" width="2240" height="991" alt="Ego4Gen architecture" loading="lazy" />
+          </button>
+        </div>
+      </section>
+
+      <section class="block results" id="results">
+        <div class="shell narrow reveal">
+          <header class="block-head">
+            <span class="eyebrow"><i>03</i>Interactive results</span>
+            <h2>4D Visualizations</h2>
+          </header>
+          <p class="lead">
+            Explore predicted point maps and scene flow from the same generation. Drag to orbit, scroll or
+            pinch to zoom, and scrub the timeline to compare the 3D result with its RGB video.
+          </p>
+        </div>
+
+        <div class="shell-xl">
+          <div class="example-tabs" id="example-tabs" role="tablist" aria-label="Examples"></div>
+
+          <div class="viewer" id="viewer">
+            <div class="viewer-top">
+              <h3 id="scene-title"></h3>
+              <div class="segmented" id="mode-switch" role="radiogroup" aria-label="View mode">
+                <button type="button" role="radio" aria-checked="true" data-mode="arrows">Points + flow</button>
+                <button type="button" role="radio" aria-checked="false" data-mode="points">Points</button>
+              </div>
+            </div>
+
+            <div class="viewer-body">
+              <div class="stage">
+                <div class="canvas-wrap" id="canvas-wrap">
+                  <canvas id="scene-canvas" tabindex="0" aria-label="Interactive 3D prediction"></canvas>
+                  <div class="status" id="status" role="status">
+                    <span class="spinner"></span><span id="status-text">Loading…</span>
+                  </div>
+                  <div class="canvas-tools">
+                    <button type="button" class="icon-button" id="reset-view" title="Reset view">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                        <path d="M3 3v5h5" />
+                      </svg>
+                    </button>
+                    <button type="button" class="icon-button" id="fullscreen" title="Full screen">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" />
+                      </svg>
+                    </button>
+                  </div>
+                  <p class="canvas-hint">
+                    <span><kbd>Drag</kbd> orbit</span><span><kbd>Shift</kbd>+<kbd>Drag</kbd> pan</span
+                    ><span><kbd>Scroll</kbd> zoom</span>
+                  </p>
+                  <button type="button" class="retry" id="retry" hidden>Retry</button>
+                </div>
+
+                <div class="transport">
+                  <button type="button" class="play" id="play" aria-label="Play" disabled>
+                    <span class="play-icon"></span>
+                  </button>
+                  <input type="range" id="timeline" min="0" max="47" value="0" aria-label="Frame" disabled />
+                  <output id="frame-counter">01 / 48</output>
+                  <select id="speed" aria-label="Playback speed">
+                    <option value="0.5">0.5×</option>
+                    <option value="1" selected>1×</option>
+                    <option value="2">2×</option>
+                  </select>
+                </div>
+
+                <div class="rgb-strip">
+                  <figure class="rgb-preview">
+                    <video id="rgb-video" muted loop playsinline preload="metadata"></video>
+                    <span class="rgb-tag">RGB</span>
+                  </figure>
+                  <div class="prompt-block">
+                    <span class="kicker">Text prompt</span>
+                    <p class="prompt" id="prompt"></p>
+                    <span class="sample-spec" id="sample-spec"></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="controls" id="controls">
+                <h4>Controls</h4>
+                <details open>
+                  <summary>Point cloud</summary>
+                  <div class="group">
+                    <label class="row" for="edges">
+                      <span>Edge filter</span>
+                      <span class="switch">
+                        <input id="edges" type="checkbox" checked />
+                        <span class="switch-track"></span>
+                      </span>
+                    </label>
+                    <label class="range-label" for="edge-limit">Edge threshold <output for="edge-limit"></output></label>
+                    <input type="range" id="edge-limit" min="1.5" max="30" step="0.5" value="6" />
+                    <label class="range-label" for="point-size">Point size <output for="point-size"></output></label>
+                    <input type="range" id="point-size" min="0.0005" max="0.02" step="0.0005" value="0.003" />
+                  </div>
+                </details>
+                <details open>
+                  <summary>View</summary>
+                  <div class="group">
+                    <label class="range-label" for="roll">Roll <output for="roll"></output></label>
+                    <input type="range" id="roll" min="-180" max="180" step="1" value="0" />
+                  </div>
+                </details>
+                <details open id="motion-controls">
+                  <summary>Motion</summary>
+                  <div class="group">
+                    <label class="range-label" for="motion-min">Minimum motion <output for="motion-min"></output></label>
+                    <input type="range" id="motion-min" min="0" max="5" step="0.05" value="0.3" />
+                    <label class="range-label" for="spacing">Arrow spacing <output for="spacing"></output></label>
+                    <input type="range" id="spacing" min="1" max="8" step="1" value="2" />
+                    <label class="range-label" for="history">History <output for="history"></output></label>
+                    <input type="range" id="history" min="1" max="47" value="5" />
+                  </div>
+                </details>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="block block-tinted reveal" id="citation">
+        <div class="shell narrow">
+          <header class="block-head">
+            <span class="eyebrow"><i>04</i>Citation</span>
+            <h2>BibTeX</h2>
+          </header>
+          <div class="bibtex">
+            <div class="bibtex-bar">
+              <span class="dots"><i></i><i></i><i></i></span>
+              <span class="bibtex-file">ego4gen.bib</span>
+              <button type="button" class="copy" id="copy-bibtex">Copy BibTeX</button>
+            </div>
+            <pre><code id="bibtex">@misc{liu2026ego4gengeneratinggeometrygroundedmotion,
+  title={Ego4Gen: Generating Geometry-Grounded Motion Tokens as a World-Action Interface},
+  author={Yang Liu and Chao Ye and Jiahao Zhang and Zeyuan Hou and Ruijie Fang and Xiyin Ni and Xinyang Ren and Weiyang Lin},
+  year={2026},
+  eprint={2611.27513},
+  archivePrefix={arXiv},
+  primaryClass={cs.RO},
+  url={https://arxiv.org/abs/2611.27513},
+}</code></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="shell-wide footer-inner">
+        <a class="wordmark" href="#top">Ego<span>4</span>Gen</a>
+        <a href="#top" class="to-top">Back to top ↑</a>
+      </div>
+    </footer>
+
+    <dialog class="lightbox" id="lightbox">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">×</button>
+      <img src="assets/method-fig2.webp" width="2240" height="991" alt="Ego4Gen architecture" loading="lazy" />
+    </dialog>
+  </body>
+</html>

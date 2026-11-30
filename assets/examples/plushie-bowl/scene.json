@@ -1,0 +1,47 @@
+{
+  "version": 3,
+  "frames": 48,
+  "fps": 12.0,
+  "width": 512,
+  "height": 288,
+  "chunkSize": 6,
+  "chunks": [
+    "frames-00.bin.gz",
+    "frames-01.bin.gz",
+    "frames-02.bin.gz",
+    "frames-03.bin.gz",
+    "frames-04.bin.gz",
+    "frames-05.bin.gz",
+    "frames-06.bin.gz",
+    "frames-07.bin.gz"
+  ],
+  "box": {
+    "min": [
+      -2.9287109375,
+      -1.87109375,
+      -2.666015625
+    ],
+    "span": 6.23046875
+  },
+  "flowScale": 0.06130218505859375,
+  "medianGap": 0.00646808766759932,
+  "prompt": "Pick up the yellow plushie from the table with the right hand and place it in the gray bowl.",
+  "rgb": "rgb.mp4",
+  "camera": {
+    "position": [
+      0.3519211709499359,
+      0.09365416318178177,
+      -2.6364388465881348
+    ],
+    "target": [
+      0.0516815185546875,
+      0.10406494140625,
+      0.0178070068359375
+    ],
+    "up": [
+      0.09510557353496552,
+      -0.9953591823577881,
+      0.014662141911685467
+    ]
+  }
+}

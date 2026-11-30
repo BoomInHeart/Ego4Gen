@@ -1,0 +1,47 @@
+{
+  "version": 3,
+  "frames": 48,
+  "fps": 12.0,
+  "width": 512,
+  "height": 384,
+  "chunkSize": 6,
+  "chunks": [
+    "frames-00.bin.gz",
+    "frames-01.bin.gz",
+    "frames-02.bin.gz",
+    "frames-03.bin.gz",
+    "frames-04.bin.gz",
+    "frames-05.bin.gz",
+    "frames-06.bin.gz",
+    "frames-07.bin.gz"
+  ],
+  "box": {
+    "min": [
+      -3.8486328125,
+      -1.4404296875,
+      -1.7177734375
+    ],
+    "span": 7.45703125
+  },
+  "flowScale": 0.09979248046875,
+  "medianGap": 0.0061102439649403095,
+  "prompt": "Use the left gripper to lower the held slice of toast from above the toaster onto the pink plate and release it.",
+  "rgb": "rgb.mp4",
+  "camera": {
+    "position": [
+      0.241286039352417,
+      -0.0045487345196306705,
+      -3.260106325149536
+    ],
+    "target": [
+      -0.0487518310546875,
+      0.033172607421875,
+      -0.0328369140625
+    ],
+    "up": [
+      0.07678034156560898,
+      -0.9968754053115845,
+      0.01855211891233921
+    ]
+  }
+}

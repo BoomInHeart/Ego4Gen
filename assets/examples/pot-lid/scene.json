@@ -1,0 +1,47 @@
+{
+  "version": 3,
+  "frames": 48,
+  "fps": 12.0,
+  "width": 512,
+  "height": 384,
+  "chunkSize": 6,
+  "chunks": [
+    "frames-00.bin.gz",
+    "frames-01.bin.gz",
+    "frames-02.bin.gz",
+    "frames-03.bin.gz",
+    "frames-04.bin.gz",
+    "frames-05.bin.gz",
+    "frames-06.bin.gz",
+    "frames-07.bin.gz"
+  ],
+  "box": {
+    "min": [
+      -3.73681640625,
+      -1.475830078125,
+      -1.92724609375
+    ],
+    "span": 7.345703125
+  },
+  "flowScale": 0.094146728515625,
+  "medianGap": 0.0058370649348944426,
+  "prompt": "Lift the lid off the pot and put it aside.",
+  "rgb": "rgb.mp4",
+  "camera": {
+    "position": [
+      0.23222695291042328,
+      -0.03416477516293526,
+      -2.906238555908203
+    ],
+    "target": [
+      0.047393798828125,
+      0.02733612060546875,
+      0.006061553955078125
+    ],
+    "up": [
+      0.016071120277047157,
+      -0.9996259212493896,
+      0.022129712626338005
+    ]
+  }
+}

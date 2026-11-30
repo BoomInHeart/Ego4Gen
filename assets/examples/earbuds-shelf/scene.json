@@ -1,0 +1,47 @@
+{
+  "version": 3,
+  "frames": 48,
+  "fps": 12.0,
+  "width": 512,
+  "height": 288,
+  "chunkSize": 6,
+  "chunks": [
+    "frames-00.bin.gz",
+    "frames-01.bin.gz",
+    "frames-02.bin.gz",
+    "frames-03.bin.gz",
+    "frames-04.bin.gz",
+    "frames-05.bin.gz",
+    "frames-06.bin.gz",
+    "frames-07.bin.gz"
+  ],
+  "box": {
+    "min": [
+      -3.5009765625,
+      -1.941650390625,
+      -2.404296875
+    ],
+    "span": 7.0078125
+  },
+  "flowScale": 0.033397674560546875,
+  "medianGap": 0.006667234934866428,
+  "prompt": "Use the right hand to place the black earphone case on the bookshelf in front.",
+  "rgb": "rgb.mp4",
+  "camera": {
+    "position": [
+      0.2386455088853836,
+      0.0325348787009716,
+      -2.4718754291534424
+    ],
+    "target": [
+      0.0190277099609375,
+      0.093963623046875,
+      0.0443572998046875
+    ],
+    "up": [
+      0.007533340249210596,
+      -0.9996575117111206,
+      0.025062132626771927
+    ]
+  }
+}
