@@ -15,7 +15,7 @@ const opts = {
   edges: true,
   edgeLimit: 6,
   pointSize: 0.003,
-  motionMin: 0.3,
+  motionMin: 0.5,
   spacing: 2,
   history: 5,
   roll: 0,
